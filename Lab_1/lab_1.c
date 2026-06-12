@@ -4,12 +4,10 @@
 
 #define MAX_LEN 100
 
-/* Prints a token in a clean format */
 void printToken(const char *lexeme, const char *tokenType) {
   printf("%-20s --> %s\n", lexeme, tokenType);
 }
 
-/* Checks for double-character operators */
 int isDoubleOperator(char first, char second) {
   char op[3] = {first, second, '\0'};
 
@@ -19,7 +17,6 @@ int isDoubleOperator(char first, char second) {
          strcmp(op, "++") == 0 || strcmp(op, "--") == 0;
 }
 
-/* Checks if a word is a keyword */
 int isKeyword(const char *word) {
   return strcmp(word, "int") == 0 || strcmp(word, "float") == 0 ||
          strcmp(word, "char") == 0;
@@ -45,11 +42,9 @@ int main() {
 
   while ((currentChar = fgetc(file)) != EOF) {
 
-    /* Ignore spaces, tabs and new lines */
     if (isspace(currentChar))
       continue;
 
-    /* ---------- IDENTIFIER / KEYWORD ---------- */
     if (isalpha(currentChar)) {
 
       index = 0;
@@ -70,7 +65,6 @@ int main() {
         printToken(buffer, "IDENTIFIER");
     }
 
-    /* ---------- NUMBER ---------- */
     else if (isdigit(currentChar)) {
 
       index = 0;
@@ -88,7 +82,6 @@ int main() {
       printToken(buffer, "NUMBER");
     }
 
-    /* ---------- OPERATOR ---------- */
     else if (strchr("+-*/%=<>!&|^", currentChar)) {
 
       nextChar = fgetc(file);
@@ -110,14 +103,12 @@ int main() {
       printToken(op, "OPERATOR");
     }
 
-    /* ---------- DELIMITER ---------- */
     else if (strchr(";,()", currentChar)) {
 
       char delimiter[2] = {currentChar, '\0'};
       printToken(delimiter, "DELIMITER");
     }
 
-    /* ---------- UNKNOWN ---------- */
     else {
       char unknown[2] = {currentChar, '\0'};
       printToken(unknown, "UNKNOWN");
